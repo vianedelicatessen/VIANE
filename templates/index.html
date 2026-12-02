@@ -29,7 +29,7 @@
 :is(.btn,nav button,.pill,.adminnav button){
   position:relative;
   overflow:visible;
-  transition:transform 2.25s ease,box-shadow 1.25s ease;
+  transition:transform .25s ease,box-shadow .25s ease;
 }
 
 /* Copos de nieve: dos capas con distinto tamaño y velocidad */
@@ -62,15 +62,15 @@
   color:var(--dark)!important;
   box-shadow:0 0 0 2px var(--goldLight),0 8px 20px #d4af3766;
   transform:translateY(-2px);
-  animation:goldShine 1.6s linear infinite;
+  animation:goldShine .6s linear infinite;
 }
 
 /* ...y los copos caen y se desvanecen en el fondo de la página */
 :is(.btn,nav button,.pill,.adminnav button):is(:hover,:focus-visible,:active)::before{
-  animation:snowFallA 10.9s ease-in 10.0s infinite;
+  animation:snowFallA 1.9s ease-in  infinite;
 }
 :is(.btn,nav button,.pill,.adminnav button):is(:hover,:focus-visible,:active)::after{
-  animation:snowFallB 10.5s ease-in 2.6s infinite;
+  animation:snowFallB 1.5s ease-in 0.6s infinite;
 }
 
 @keyframes goldShine{
