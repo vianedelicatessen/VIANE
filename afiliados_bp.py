@@ -291,26 +291,26 @@ def inicio():
 
 @bp.get('/login')
 def pagina_login():
-    return render_template('afiliados/login.html')
+    return render_template('login.html')
 
 
 @bp.get('/panel')
 def pagina_panel():
     if not (request.cookies.get(CK_ACCESS) or usuario_actual()):
         return redirect('/afiliados/login')
-    return render_template('afiliados/panel.html')
+    return render_template('panel.html')
 
 
 @bp.get('/comisiones')
 def pagina_comisiones():
-    return render_template('afiliados/comisiones.html', niveles=NIVELES)
+    return render_template('comisiones.html', niveles=NIVELES)
 
 
 @bp.get('/admin/retiros')
 def pagina_admin_retiros():
     if not CTX['is_admin']():
         return redirect('/#admin')
-    return render_template('afiliados/admin_retiros.html')
+    return render_template('admin_retiros.html')
 
 
 # ---------------------------------------------------------------------------
