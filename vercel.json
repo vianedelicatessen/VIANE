@@ -1,15 +1,9 @@
 {
-
   "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "app.py"
-    }
+    { "src": "/(.*)", "dest": "app.py" }
+  ],
+  "crons": [
+    { "path": "/api/maintenance/run", "schedule": "0 6 * * *" },
+    { "path": "/afiliados/api/cron/inactividad", "schedule": "0 14 * * *" }
   ]
-  {
- "crons": [
- { "path": "/api/maintenance/run", "schedule": "0 6 * * *" },
- { "path": "/afiliados/api/cron/inactividad", "schedule": "0 14 * * *" }
- ]
-}
 }
