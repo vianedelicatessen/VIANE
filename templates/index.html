@@ -1222,13 +1222,6 @@ function decorate(tab){
   }
 }
 
-/* ---- botones nuevos: «Afiliados» en el sitio y las pestañas en el panel ---- */
-(function addButtons(){
-  const nav=document.querySelector('header.top nav');
-  if(nav&&!document.getElementById('exAffBtn')){
-    const a=document.createElement('a');a.id='exAffBtn';a.className='aff-login';a.href='/afiliados/login';a.rel='nofollow';a.title='Portal de afiliados';a.setAttribute('aria-label','Portal de afiliados');
-    a.innerHTML='<span aria-hidden="true">👤</span><b>Afiliados</b>';nav.appendChild(a);   // último elemento = esquina superior derecha
-  }
   
 })();
 })();
