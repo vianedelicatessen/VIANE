@@ -1231,8 +1231,7 @@ function decorate(tab){
   }
   const act=document.querySelector('#hero .actions');
   if(act&&!document.getElementById('exAffHero')){
-    const b=document.createElement('button');b.id='exAffHero';b.type='button';b.className='btn';b.textContent='Quiero ser afiliado';b.onclick=window.exAffOpen;act.appendChild(b);
-  }
+const b=document.createElement('button');b.id='exAffHero';b.type='button';b.className='btn';b.textContent='Quiero ser afiliado';b.onclick=()=>window.admintab('afiliados');act.appendChild(b);  }
   const an=document.querySelector('.adminnav');
   if(an&&!an.dataset.ex){
     an.dataset.ex='1';
