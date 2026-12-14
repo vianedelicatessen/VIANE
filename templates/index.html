@@ -1927,5 +1927,20 @@ window.adminTab=function(tab){paint(tab==='costs'?(COSTS[window.costView]||'p4')
 const baseCost=window.costTab;
 if(baseCost)window.costTab=function(v){paint(COSTS[v]||'p4');return baseCost.apply(this,arguments)};
 })();
+</script><script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('afiliado') === '1' || sessionStorage.getItem('abrirAfiliados') === '1') {
+      sessionStorage.removeItem('abrirAfiliados');
+
+      // Cambia 'formAfiliados' por el id real de tu formulario o sección en index.html
+      const target = document.getElementById('formAfiliados');
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.display = 'block';
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
 </script>
 </body></html>
