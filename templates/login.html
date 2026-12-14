@@ -1,0 +1,52 @@
+{% extends 'afiliados/base.html' %}
+{% block title %}Portal de afiliados{% endblock %}
+{% block body %}
+<section class="card narrow">
+  <h1>Portal de afiliados</h1>
+  <p class="muted">Consulta tus ventas, tus ganancias y tu código personal.</p>
+  <div class="tabs"><button type="button" id="tLogin" class="on">Iniciar sesión</button><button type="button" id="tReg">Crear cuenta</button></div>
+
+  <form id="fLogin" novalidate>
+    <label for="lEmail">Correo</label><input id="lEmail" type="email" autocomplete="email" required>
+    <label for="lPass">Contraseña</label><input id="lPass" type="password" autocomplete="current-password" required>
+    <button class="btn block">Entrar</button>
+    <p class="center tiny" style="margin:12px 0 0"><a href="#" id="lForgot">¿Primera vez o olvidaste tu contraseña? Recibe un enlace por correo</a></p>
+  </form>
+
+  <form id="fLink" hidden novalidate>
+    <p class="muted tiny">Te enviamos un enlace personal para crear tu contraseña y entrar (solo afiliados aprobados).</p>
+    <label for="kEmail">Correo de tu solicitud</label><input id="kEmail" type="email" autocomplete="email" required>
+    <button class="btn block">Enviarme el enlace</button>
+    <p class="center tiny" style="margin:12px 0 0"><a href="#" id="kBack">Volver a iniciar sesión</a></p>
+  </form>
+
+  <form id="fReg" hidden novalidate>
+    <p class="muted tiny">Solo pueden crear cuenta los afiliados <b>aprobados</b>. Usa el mismo correo y WhatsApp de tu solicitud.</p>
+    <label for="rEmail">Correo de tu solicitud</label><input id="rEmail" type="email" autocomplete="email" required>
+    <label for="rPhone">WhatsApp de tu solicitud</label><input id="rPhone" type="tel" inputmode="tel" autocomplete="tel" required>
+    <label for="rPass">Crea una contraseña (mínimo 8)</label><input id="rPass" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="rPass2">Repite la contraseña</label><input id="rPass2" type="password" autocomplete="new-password" required>
+    <button class="btn block">Crear mi cuenta</button>
+  </form>
+
+  <p id="msg" class="msg" role="alert"></p>
+  <p id="solicitar" class="muted" hidden><a class="btn gold" href="/#afiliado">Solicitar ser afiliado</a></p>
+  <p class="muted tiny">¿Aún no eres afiliado? <a href="/#afiliado">Envía tu solicitud</a>.</p>
+</section>
+<p class="center"><a class="bigLink" href="/afiliados/comisiones">📊 Ver la tabla de comisiones y coronas</a></p>
+{% endblock %}
+{% block scripts %}
+<script>
+const $=id=>document.getElementById(id),msg=(t,ok)=>{const m=$('msg');m.textContent=t||'';m.className='msg '+(t?(ok?'ok':'err'):'')};
+function tab(reg){$('fLink').hidden=true;$('fLogin').hidden=reg;$('fReg').hidden=!reg;$('tLogin').className=reg?'':'on';$('tReg').className=reg?'on':'';msg('');$('solicitar').hidden=true}
+$('lForgot').onclick=e=>{e.preventDefault();$('fLogin').hidden=true;$('fLink').hidden=false;msg('')};$('kBack').onclick=e=>{e.preventDefault();tab(false)};
+$('fLink').onsubmit=async e=>{e.preventDefault();msg('');$('solicitar').hidden=true;try{const d=await post('/afiliados/api/recuperar',{email:$('kEmail').value});msg(d.mensaje,true)}catch(x){msg(x.message);if(x.data&&x.data.solicitar)$('solicitar').hidden=false}};
+$('tLogin').onclick=()=>tab(false);$('tReg').onclick=()=>tab(true);
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(d.error||'No se pudo completar la acción.'),{data:d});return d}
+$('fLogin').onsubmit=async e=>{e.preventDefault();msg('');try{const d=await post('/afiliados/api/login',{email:$('lEmail').value,password:$('lPass').value});location.href=d.redirect}catch(x){msg(x.message)}};
+$('fReg').onsubmit=async e=>{e.preventDefault();msg('');$('solicitar').hidden=true;
+  if($('rPass').value!==$('rPass2').value){msg('Las contraseñas no coinciden.');return}
+  try{const d=await post('/afiliados/api/registro',{email:$('rEmail').value,phone:$('rPhone').value,password:$('rPass').value});location.href=d.redirect}
+  catch(x){msg(x.message);if(x.data&&x.data.solicitar)$('solicitar').hidden=false}};
+</script>
+{% endblock %}
