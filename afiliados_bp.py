@@ -30,7 +30,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 import infra
 
-bp = Blueprint('afiliados', __name__, url_prefix='/afiliados', template_folder='templates')
+bp = Blueprint('afiliados', __name__, url_prefix='/afiliados', template_folder='.')
 CTX = {'db': None, 'rdb': None, 'is_admin': lambda: False}
 
 PENDING_MSG = 'Tu cuenta está pendiente de aprobación por la administración.'
