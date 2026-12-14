@@ -29,7 +29,16 @@
     <label for="rPass2">Repite la contraseña</label><input id="rPass2" type="password" autocomplete="new-password" required>
     <button class="btn block">Crear mi cuenta</button>
   </form>
+  
+<button type="button" onclick="irAFormularioAfiliados()">Quiero Ser Afiliados</button>
 
+<script>
+  function irAFormularioAfiliados() {
+    sessionStorage.setItem('abrirAfiliados', '1');
+    window.location.href = '/?afiliado=1';
+  }
+</script>
+  
   <p id="msg" class="msg" role="alert"></p>
   <p id="solicitar" class="muted" hidden><a class="btn gold" href="/#afiliado">Solicitar ser afiliado</a></p>
   <p class="muted tiny">¿Aún no eres afiliado? <a href="/#afiliado">Envía tu solicitud</a>.</p>
